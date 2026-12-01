@@ -1,9 +1,5 @@
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
-  <img alt="WastedSwl — Software Engineer" src="./assets/banner-dark.svg" width="100%" />
-</picture>
+<img alt="WastedSwl — Software Engineer" src="./assets/banner-dark.svg#gh-dark-mode-only" width="100%" />
+<img alt="WastedSwl — Software Engineer" src="./assets/banner-light.svg#gh-light-mode-only" width="100%" />
 
 <br />
 
