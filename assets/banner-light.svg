@@ -1,4 +1,84 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" fill="none">
+  <style>
+    .orbit-outer {
+      transform-box: view-box;
+      transform-origin: 730px 120px;
+      animation: spin-cw 48s linear infinite;
+    }
+    .orbit-mid {
+      transform-box: view-box;
+      transform-origin: 730px 120px;
+      animation: spin-ccw 32s linear infinite;
+    }
+    .orbit-inner-arc {
+      transform-box: view-box;
+      transform-origin: 730px 120px;
+      animation: spin-cw 18s linear infinite;
+    }
+    .core-pulse {
+      transform-box: view-box;
+      transform-origin: 730px 120px;
+      animation: pulse-core 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .status-dot {
+      animation: breathe-dot 3.4s ease-in-out infinite;
+    }
+    .status-halo {
+      transform-box: view-box;
+      transform-origin: 36px 22.5px;
+      animation: pulse-status 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .hairline-sweep {
+      animation: sweep-line 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes spin-cw {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spin-ccw {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulse-core {
+      0% { transform: scale(1); opacity: 0.45; }
+      70% { transform: scale(5.2); opacity: 0; }
+      100% { transform: scale(5.2); opacity: 0; }
+    }
+    @keyframes breathe-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes pulse-status {
+      0% { transform: scale(1); opacity: 0.45; }
+      75% { transform: scale(2.8); opacity: 0; }
+      100% { transform: scale(2.8); opacity: 0; }
+    }
+    @keyframes sweep-line {
+      0%, 55% { transform: translateX(-160px); opacity: 0; }
+      62% { opacity: 0.5; }
+      92% { opacity: 0.5; }
+      100% { transform: translateX(940px); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-outer,
+      .orbit-mid,
+      .orbit-inner-arc,
+      .core-pulse,
+      .status-dot,
+      .status-halo,
+      .hairline-sweep {
+        animation: none;
+      }
+      .core-pulse,
+      .status-halo,
+      .hairline-sweep {
+        opacity: 0;
+      }
+    }
+  </style>
+
   <defs>
     <pattern id="dotGridLight" width="16" height="16" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="0.8" fill="#d0d7de" opacity="0.9" />
@@ -8,9 +88,14 @@
       <stop offset="35%" stop-color="#ffffff" stop-opacity="0.15" />
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
     </linearGradient>
-    <linearGradient id="ringGradLight" x1="690" y1="54" x2="840" y2="186" gradientUnits="userSpaceOnUse">
+    <linearGradient id="ringGradLight" x1="676" y1="66" x2="784" y2="174" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#1f2328" stop-opacity="0.55" />
       <stop offset="100%" stop-color="#d0d7de" stop-opacity="0.4" />
+    </linearGradient>
+    <linearGradient id="sweepGradLight" x1="0" y1="0" x2="140" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1f2328" stop-opacity="0" />
+      <stop offset="50%" stop-color="#1f2328" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#1f2328" stop-opacity="0" />
     </linearGradient>
     <clipPath id="cardClipLight">
       <rect x="0.5" y="0.5" width="899" height="239" rx="8" />
@@ -26,6 +111,7 @@
 
     <!-- Structural hairlines -->
     <line x1="0" y1="44" x2="900" y2="44" stroke="#e5e7eb" stroke-width="1" />
+    <line x1="0" y1="44" x2="140" y2="44" stroke="url(#sweepGradLight)" stroke-width="1" class="hairline-sweep" />
     <line x1="0" y1="196" x2="900" y2="196" stroke="#e5e7eb" stroke-width="1" />
     <line x1="560" y1="44" x2="560" y2="196" stroke="#e5e7eb" stroke-width="1" />
 
@@ -38,7 +124,8 @@
     </g>
 
     <!-- Top Metadata Header Bar -->
-    <circle cx="36" cy="22.5" r="2.6" fill="#1f2328" />
+    <circle cx="36" cy="22.5" r="2.6" stroke="#1f2328" stroke-width="0.8" class="status-halo" />
+    <circle cx="36" cy="22.5" r="2.6" fill="#1f2328" class="status-dot" />
     <text x="50" y="26" fill="#57606a" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="2.2">01 / PROFILE</text>
     <text x="584" y="26" fill="#8c959f" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.8">GH // WASTEDSWL</text>
     <text x="868" y="26" text-anchor="end" fill="#57606a" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="2">UTC+03</text>
@@ -51,19 +138,36 @@
       <tspan fill="#1f2328" dx="10">AI Systems &amp; Full-Stack</tspan>
     </text>
 
-    <!-- Right-side Minimalist Architectural Geometric Spec -->
-    <g transform="translate(730, 120)">
-      <circle cx="0" cy="0" r="54" stroke="url(#ringGradLight)" stroke-width="1" />
-      <circle cx="0" cy="0" r="36" stroke="#d0d7de" stroke-width="1" stroke-dasharray="3 4" />
-      <circle cx="0" cy="0" r="17" stroke="#8c959f" stroke-width="1" />
-      <circle cx="0" cy="0" r="2.5" fill="#1f2328" />
-      <line x1="-68" y1="0" x2="-22" y2="0" stroke="#e5e7eb" stroke-width="1" />
-      <line x1="22" y1="0" x2="68" y2="0" stroke="#e5e7eb" stroke-width="1" />
-      <line x1="0" y1="-62" x2="0" y2="-22" stroke="#e5e7eb" stroke-width="1" />
-      <line x1="0" y1="22" x2="0" y2="62" stroke="#e5e7eb" stroke-width="1" />
-      <circle cx="54" cy="0" r="2" fill="#57606a" />
-      <circle cx="-38.2" cy="-38.2" r="2" fill="#1f2328" />
-      <circle cx="27" cy="46.8" r="2" fill="#8c959f" />
+    <!-- Right-side Minimalist Architectural Geometric Spec (Animated) -->
+    <g>
+      <!-- Static axis crosshairs -->
+      <line x1="662" y1="120" x2="708" y2="120" stroke="#e5e7eb" stroke-width="1" />
+      <line x1="752" y1="120" x2="798" y2="120" stroke="#e5e7eb" stroke-width="1" />
+      <line x1="730" y1="58" x2="730" y2="98" stroke="#e5e7eb" stroke-width="1" />
+      <line x1="730" y1="142" x2="730" y2="182" stroke="#e5e7eb" stroke-width="1" />
+
+      <!-- Outer rotating orbital ring + precision nodes -->
+      <g class="orbit-outer">
+        <circle cx="730" cy="120" r="54" stroke="url(#ringGradLight)" stroke-width="1" />
+        <circle cx="784" cy="120" r="2" fill="#57606a" />
+        <circle cx="691.8" cy="81.8" r="2.2" fill="#1f2328" />
+        <circle cx="757" cy="166.8" r="2" fill="#8c959f" />
+      </g>
+
+      <!-- Middle counter-rotating dashed ring -->
+      <g class="orbit-mid">
+        <circle cx="730" cy="120" r="36" stroke="#d0d7de" stroke-width="1" stroke-dasharray="3 4" />
+      </g>
+
+      <!-- Inner ring + subtle rotating indicator arc -->
+      <circle cx="730" cy="120" r="17" stroke="#d0d7de" stroke-width="1" />
+      <g class="orbit-inner-arc">
+        <circle cx="730" cy="120" r="17" stroke="#57606a" stroke-width="1" stroke-dasharray="22 85" stroke-linecap="round" />
+      </g>
+
+      <!-- Central core dot + whisper-subtle pulse ring -->
+      <circle cx="730" cy="120" r="2.5" stroke="#57606a" stroke-width="0.6" class="core-pulse" />
+      <circle cx="730" cy="120" r="2.5" fill="#1f2328" />
     </g>
 
     <!-- Corner Index Labels in Right Pane -->
