@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="56" viewBox="0 0 900 56" fill="none">
+  <style>
+    .contact-dot {
+      animation: pulse-soft 3.4s ease-in-out infinite;
+    }
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .contact-dot { animation: none; }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="footerClipLight">
+      <rect x="0.5" y="0.5" width="899" height="55" rx="8" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#footerClipLight)">
+    <rect x="0" y="0" width="900" height="56" fill="#ffffff" />
+    <line x1="600" y1="0" x2="600" y2="56" stroke="#e5e7eb" stroke-width="1" />
+
+    <!-- Left -->
+    <circle cx="32" cy="28" r="2.2" fill="#1f2328" class="contact-dot" />
+    <text x="44" y="31.5" fill="#57606a" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="2.2">04 / CONTACT</text>
+
+    <!-- Middle -->
+    <text x="260" y="31.5" fill="#8c959f" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.4">DIRECT CHANNEL · TELEGRAM · UTC+03</text>
+
+    <!-- Right CTA Pill -->
+    <rect x="628" y="13" width="240" height="30" rx="5" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" />
+    <text x="748" y="32" text-anchor="middle" fill="#1f2328" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="0.8">t.me/WastedSwl  ↗</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="899" height="55" rx="8" stroke="#d0d7de" stroke-width="1" />
+</svg>
