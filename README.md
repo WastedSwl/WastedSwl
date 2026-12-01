@@ -1,24 +1,15 @@
 <img alt="WastedSwl — Software Engineer" src="./assets/banner-dark.svg#gh-dark-mode-only" width="100%" />
 <img alt="WastedSwl — Software Engineer" src="./assets/banner-light.svg#gh-light-mode-only" width="100%" />
 
-<br />
+<img alt="Capabilities & Engineering Matrix" src="./assets/stack-dark.svg#gh-dark-mode-only" width="100%" />
+<img alt="Capabilities & Engineering Matrix" src="./assets/stack-light.svg#gh-light-mode-only" width="100%" />
 
-Designing and building production AI tooling, full-stack web architectures, and low-level systems. Most active work lives in private repositories; selected open-source work is maintained below.
+<a href="https://github.com/WastedSwl/agentslim">
+  <img alt="Selected Work — agentslim" src="./assets/featured-dark.svg#gh-dark-mode-only" width="100%" />
+  <img alt="Selected Work — agentslim" src="./assets/featured-light.svg#gh-light-mode-only" width="100%" />
+</a>
 
-### Stack
-
-| Domain | Technologies |
-| :--- | :--- |
-| **AI & LLM Systems** | `Python` `LLM Agents` `RAG` `Evaluation` `Context Optimization` |
-| **Full-Stack** | `TypeScript` `React` `Next.js` `NestJS` `Node.js` `FastAPI` |
-| **Systems & Infra** | `C++` `PostgreSQL` `Redis` `Docker` `CI/CD` |
-
-### Selected Work
-
-| Repository | Focus |
-| :--- | :--- |
-| **[agentslim](https://github.com/WastedSwl/agentslim)** | Zero-dependency Python toolkit for reducing LLM agent token usage and latency. |
-
----
-
-<sub>**Contact** &nbsp;·&nbsp; [Telegram](https://t.me/WastedSwl) &nbsp;·&nbsp; `UTC+03:00`</sub>
+<a href="https://t.me/WastedSwl">
+  <img alt="Contact — Telegram" src="./assets/footer-dark.svg#gh-dark-mode-only" width="100%" />
+  <img alt="Contact — Telegram" src="./assets/footer-light.svg#gh-light-mode-only" width="100%" />
+</a>
